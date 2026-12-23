@@ -1,0 +1,59 @@
+.career-timeline {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) transparent;
+  pointer-events: auto;
+  padding: clamp(12px, 3vh, 32px) clamp(12px, 3vw, 48px);
+}
+.career-timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.career-inner { max-width: 1120px; margin: 0 auto; }
+.career-heading { margin-bottom: clamp(18px, 3vh, 36px); }
+.career-kicker, .career-date {
+  font: 600 clamp(.7rem, 1vw, .85rem)/1.4 var(--mono);
+  color: var(--accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.career-heading h1 {
+  margin: 5px 0 8px;
+  color: var(--ink);
+  font: 700 clamp(2.1rem, 5vw, 5rem)/1.02 var(--book-font);
+  letter-spacing: -.055em;
+}
+.career-heading > p:last-child, .career-entry > p:not(.career-date) { color: var(--muted); line-height: 1.5; }
+.career-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 5vw, 72px); }
+.career-column h2 { display: flex; align-items: center; gap: 9px; color: var(--ink); font: 700 clamp(1.4rem, 2.5vw, 2.2rem)/1.2 var(--book-font); margin-bottom: 14px; }
+.career-column h2 svg { color: var(--accent); flex: none; }
+.career-line { position: relative; border-left: 2px solid var(--brass); padding-left: clamp(16px, 2vw, 28px); }
+.career-entry { position: relative; padding: 0 0 clamp(14px, 2.3vh, 26px); }
+.career-entry::before {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  border-radius: 50%;
+  left: calc(-1 * clamp(16px, 2vw, 28px) - 6.5px);
+  top: 4px;
+}
+.career-entry h3 { margin: 4px 0 2px; color: var(--ink); font: 700 clamp(1.1rem, 1.8vw, 1.65rem)/1.25 var(--book-font); }
+.career-entry .career-place { color: var(--accent); font-weight: 600; }
+.career-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: var(--accent);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.career-certificates { margin-top: 4px; }
+@media (max-width: 720px) {
+  .career-columns { grid-template-columns: 1fr; gap: 18px; }
+  .career-timeline { padding: 12px 8px 24px; }
+}

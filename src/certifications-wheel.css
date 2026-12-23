@@ -1,0 +1,52 @@
+.works-wheel {
+  pointer-events: auto;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 24%);
+  grid-template-rows: minmax(0, 1fr) auto;
+  position: relative;
+  isolation: isolate;
+}
+.works-wheel-stage { inset: 0 max(155px, 24%) 52px 0; outline-color: var(--accent); }
+.works-wheel-title { inset-inline-end: max(155px, 24%); color: var(--accent); font-family: var(--book-font); }
+.works-wheel-card {
+  border: 1px solid var(--brass);
+  background: var(--panel);
+  box-shadow: 0 13px 26px -13px #14362f80;
+}
+.works-wheel-index {
+  grid-area: 1 / 2;
+  min-height: 0;
+  overflow: auto;
+  z-index: 2;
+  padding: 8px 10px;
+  border-inline-start: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.works-wheel-index ol { display: grid; gap: 2px; }
+.works-wheel-index button { width: 100%; text-align: left; border-radius: 4px; padding: 4px 6px; font-size: .85rem; line-height: 1.22; }
+.works-wheel-index button:hover, .works-wheel-index button[aria-current="true"] { color: var(--accent); background: var(--raised); }
+.works-wheel-controls {
+  z-index: 3;
+  grid-area: 2 / 1 / 3 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding-block: 6px;
+  font-size: .82rem;
+}
+.works-wheel-controls :is(button,a) { min-height: 32px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+.works-wheel-controls :is(button:not(:disabled),a):hover { background: var(--raised); }
+.works-wheel-controls button:disabled { opacity: .48; }
+.works-wheel-position { min-width: 45px; text-align: center; color: var(--muted); }
+@media (max-width: 650px) {
+  .works-wheel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+  .works-wheel-stage { inset: 0 0 100px; }
+  .works-wheel-title { inset-inline-end: 0; }
+  .works-wheel-index { grid-area: 2 / 1; border-inline-start: 0; border-top: 1px solid var(--line); padding: 3px 0; }
+  .works-wheel-index ol { display: flex; width: max-content; }
+  .works-wheel-index button { max-width: 145px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .works-wheel-controls { grid-area: 3 / 1; }
+}

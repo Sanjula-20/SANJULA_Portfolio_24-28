@@ -1,0 +1,39 @@
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 818 / 760;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.portrait-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.portrait-controls, .portrait-dots { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.portrait-controls { margin-top: 10px; }
+.portrait-controls .portrait-dots button {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: none;
+}
+.portrait-controls .portrait-dots button[aria-current="true"] { background: var(--accent); }
+.portrait-controls > button { display: grid; place-items: center; border-radius: 50%; width: 26px; height: 26px; padding: 0; }
+@media (max-width: 720px) {
+  .portrait-controls { gap: 4px; margin-top: 5px; }
+  .portrait-controls > button { width: 21px; height: 21px; }
+}

@@ -1,0 +1,70 @@
+.layered-extrusion {
+  position: relative;
+  container-type: inline-size;
+  perspective: 650px;
+}
+.extrusion-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.extrusion-scene {
+  display: grid;
+  justify-items: start;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .35s ease-out;
+  animation: extrusion-enter var(--duration) cubic-bezier(.2,.7,.25,1) backwards;
+}
+.extrusion-word {
+  position: relative;
+  font: 900 var(--extrusion-size)/1.12 var(--extrusion-font);
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(calc(var(--row) * 2.5%)) skewX(-18deg) skewY(-12deg);
+}
+.extrusion-slice, .extrusion-face {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.layered-extrusion .extrusion-word,
+.layered-extrusion .extrusion-word > span {
+  font-family: var(--extrusion-font) !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+}
+.layered-extrusion .extrusion-word > span {
+  font-size: inherit !important;
+  line-height: inherit;
+}
+.extrusion-slice {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--back) var(--mix), var(--front));
+  transform: translate(var(--offset-x), var(--offset-y));
+}
+.extrusion-face {
+  position: relative;
+  color: var(--front);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--front), white 24%), var(--front) 42%, color-mix(in srgb, var(--front), var(--back) 16%));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.layered-extrusion:hover .extrusion-scene {
+  transform: rotateX(var(--tilt-x, -3deg)) rotateY(var(--tilt-y, 5deg));
+}
+@keyframes extrusion-enter {
+  from { opacity: 0; transform: translateY(12px) rotateX(12deg); }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layered-extrusion .extrusion-scene {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}

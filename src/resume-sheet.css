@@ -1,0 +1,47 @@
+.career-entry .career-score {
+  color: var(--accent);
+  font-weight: 600;
+}
+.app.portfolio-app .header-actions .header-resume {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 7px clamp(8px, 1.2vw, 16px);
+  font: 600 clamp(.68rem, 1vw, .85rem)/1.3 var(--mono);
+}
+.app.portfolio-app .header-actions .header-resume:hover {
+  background: var(--raised);
+  border-color: var(--accent);
+}
+.resume-sheet { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body, #root, .app.portfolio-app {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+    color: #182c25 !important;
+  }
+  .app.portfolio-app > :not(.resume-sheet) { display: none !important; }
+  .resume-sheet {
+    display: block !important;
+    font: 10pt/1.35 Arial, sans-serif;
+    color: #182c25;
+  }
+  .resume-sheet header { border-bottom: 2px solid #216348; padding-bottom: 8pt; }
+  .resume-sheet h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 3pt; }
+  .resume-sheet h2 { font-size: 14pt; color: #216348; margin: 12pt 0 4pt; border-bottom: 1px solid #a7bdb0; }
+  .resume-sheet h3 { font-size: 11pt; margin: 2pt 0; }
+  .resume-sheet p { margin: 2pt 0; }
+  .resume-sheet a { color: inherit; text-decoration: none; }
+  .resume-entry { break-inside: avoid; margin-bottom: 6pt; }
+  .resume-sheet h2, .resume-sheet h3 { break-after: avoid; }
+}

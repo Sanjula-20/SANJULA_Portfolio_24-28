@@ -1,0 +1,14 @@
+@media (pointer: fine) {
+  body, .app, .welcome-screen {
+    cursor: url('/assets/cursors/code.svg') 6 6, crosshair;
+  }
+  body :is(button, a[href], [role="button"]):not(:disabled) {
+    cursor: url('/assets/cursors/code-active.svg') 6 6, pointer;
+  }
+  body :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+  body :is(button, input):disabled, body [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}

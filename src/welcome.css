@@ -1,0 +1,65 @@
+.welcome-screen {
+  --key-top: #342a49;
+  --key-bottom: #211a31;
+  --key-ink: #f5eaff;
+  display: grid; min-height: 100dvh; grid-template-rows: auto 1fr;
+  padding: clamp(12px, 3vw, 44px);
+  background: radial-gradient(ellipse at 50% 62%, #342447 0%, transparent 65%), #0e0b15;
+}
+.welcome-top { display: flex; justify-content: end; align-items: center; color: #c6addb; font: .8125rem var(--mono); letter-spacing: .2em; --accent: #caadff; }
+.welcome-content { display: grid; align-content: center; justify-items: center; gap: clamp(16px, 4vh, 46px); min-height: 0; }
+.welcome-message { text-align: center; }
+.welcome-message h1 { font-size: clamp(46px, min(10vw, 14vh), 120px); line-height: .95; font-weight: 700; letter-spacing: -.075em; color: #f5eaff; animation: welcome-greet .42s ease-out both; }
+.welcome-message p { margin-top: 10px; color: #cfbfdc; font-size: clamp(1rem, 1.5vw, 20px); }
+.welcome-message kbd { color: #efd8ff; font-weight: 700; }
+.welcome-keyboard {
+  width: min(100%, 1170px); display: grid; gap: clamp(3px, .6vw, 9px); padding: clamp(6px, 1.8vw, 22px);
+  border: 1px solid #b994ef55; border-radius: clamp(13px, 3vw, 39px);
+  background: linear-gradient(148deg, #2d223f, #140f1e);
+  box-shadow: 0 25px 65px #09060cc9, inset 0 1px #fff2;
+}
+.welcome-key-row { display: flex; gap: clamp(2px, .55vw, 8px); }
+.welcome-key {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  flex: var(--key-width) 1 0; min-width: 0; height: clamp(26px, min(6vw, 8vh), 66px);
+  border: 1px solid #ddc4ff30; border-radius: clamp(3px, .85vw, 13px);
+  color: var(--key-ink); background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow: 0 3px #0a0812, inset 0 1px #fff2;
+  font-size: clamp(.75rem, 1.15vw, 1.0625rem); font-weight: 650;
+  transition: background .17s, transform .17s, box-shadow .17s;
+}
+.welcome-key:is(:active,[data-pressed="true"]) { transform: translateY(2px); box-shadow: 0 1px #0a0812; background: #6d4f99; }
+@media (hover: hover) { .welcome-key:hover { background: #785aab; } }
+.welcome-enter { color: #241438; background: linear-gradient(#ead7ff, #b998e9); box-shadow: 0 3px #51377a, 0 0 18px #bd9cfb50; }
+.welcome-key.welcome-enter:hover { color: #fff; }
+.welcome-enter svg { width: clamp(8px, 1.2vw, 16px); }
+.welcome-space-mark { width: 23%; height: 2px; border-radius: 5px; background: currentColor; opacity: .45; }
+@keyframes welcome-greet { from { opacity: .45; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+[data-theme="light"] .welcome-screen { background: radial-gradient(ellipse at 50% 60%, #e3d0fb, transparent 70%), #f7f1fb; }
+[data-theme="light"] .welcome-top { color: #573872; }
+[data-theme="light"] .welcome-message :is(h1,p,kbd) { color: #2c1b43; }
+@media (max-width: 560px) {
+  .welcome-keyboard { padding: 6px; }
+  .welcome-key { height: clamp(28px, 8vw, 43px); }
+  .welcome-enter svg { display: none; }
+}
+@media (max-height: 450px) {
+  .welcome-screen { padding: 8px 14px; }
+  .welcome-content { gap: 8px; }
+  .welcome-message h1 { font-size: clamp(20px, 10vh, 42px); }
+  .welcome-message p { margin-top: 3px; font-size: .875rem; }
+  .welcome-keyboard { width: min(90%, 800px); padding: 5px; gap: 3px; }
+  .welcome-key { height: clamp(18px, 7vh, 30px); }
+}
+.home-sections { position: absolute; z-index: 3; top: 10px; left: clamp(0px, 2.6vw, 50px); display: flex; align-items: center; gap: 6px; }
+.home-sections button { padding: 5px 12px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line); font-size: .875rem; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.home-sections button[aria-pressed="true"], .home-sections button:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 720px) { .home-sections { left: 0; top: 7px; } .home-sections button { padding: 3px 8px; font-size: .8125rem; } }
+@media (prefers-reduced-motion: reduce) { .welcome-message h1 { animation: none; } }
+
+.welcome-message .welcome-command {
+  display: block; width: min(86vw, 390px); margin: 11px auto 0; padding: 8px 12px;
+  background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid currentColor;
+  border-radius: 8px; color: #e5d2fa; text-align: center; font: clamp(.875rem, 1.2vw, 1.0625rem)/1.4 var(--mono);
+}
+[data-theme="light"] .welcome-message .welcome-command { color: #5e3c7d; }

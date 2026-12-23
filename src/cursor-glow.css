@@ -1,0 +1,20 @@
+.cursor-glow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10000;
+}
+.cursor-click-ring {
+  position: fixed;
+  display: block;
+  pointer-events: none;
+  z-index: 10001;
+  border: 2px solid #8cf4ab;
+  box-shadow: 0 0 8px #4cce7ca0, 0 0 20px #67d99266, inset 0 0 5px #b6ffbf90;
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .cursor-glow-canvas { display: none; }
+}
