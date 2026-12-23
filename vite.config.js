@@ -38,6 +38,9 @@ export default defineConfig(({ mode }) => {
     if (!process.env[key] && env[key]) process.env[key] = env[key]
   }
   return {
+    define: {
+      __WEB3FORMS_ACCESS_KEY__: JSON.stringify(process.env.WEB3FORMS_ACCESS_KEY || env.WEB3FORMS_ACCESS_KEY || ''),
+    },
     plugins: [react(), tailwindcss(), localContactApi()],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

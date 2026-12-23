@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check, Feather, Mail, Volume2, VolumeX } from 'lucide-react'
 import { formatLetter, letterLimits, letterRecipient, normalizeLetter, validateLetter } from './contact-letter'
+import { sendWeb3FormsLetter } from './send-letter'
 import './vintage-contact.css'
 
 const fields = [
@@ -209,6 +210,11 @@ export default function VintageContact({ close }) {
     const controller = new AbortController()
     request.current = controller
     try {
+      if (__WEB3FORMS_ACCESS_KEY__) {
+        const sent = await sendWeb3FormsLetter(draft, __WEB3FORMS_ACCESS_KEY__, controller.signal)
+        setDelivery(sent ? 'sent' : 'failed')
+        return
+      }
       const result = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

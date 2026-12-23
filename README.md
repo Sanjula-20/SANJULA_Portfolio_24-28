@@ -40,7 +40,9 @@ Use the dock with mouse or touch. Arrow keys focus destinations, Enter opens the
 
 ## Vintage Contact delivery
 
-Open Home and choose **Contact** to start writing a letter. Posting sends the message directly through the server. Visitors do not need an email app. If delivery fails, the form offers a retry.
+Open Home and choose **Contact** to start writing a letter. Posting sends the message directly. Visitors do not need an email app. If delivery fails, the form offers a retry.
+
+For Web3Forms, create an access key for your email at [Web3Forms](https://web3forms.com/). Set `WEB3FORMS_ACCESS_KEY` in Vercel and redeploy. For local testing, add it to `.env.local` and restart Vite. Web3Forms receives submissions from the browser using its public form access key. The existing Resend integration is used as a fallback when no Web3Forms key is configured.
 
 For local testing, create a [Resend](https://resend.com/) account using `san20jula2007@gmail.com`, create a sending API key, and put it in a git-ignored `.env.local` file as `RESEND_API_KEY=your_key`. Restart Vite. Without `CONTACT_FROM_EMAIL`, the sender defaults to `onboarding@resend.dev`, which Resend permits for delivery to the account owner's email only.
 
