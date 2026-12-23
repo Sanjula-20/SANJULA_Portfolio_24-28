@@ -1,5 +1,7 @@
 # Sanjula S. / Beyond the Screen
 
+[Visit the live portfolio](https://sanjula-portfolio-24-28.vercel.app)
+
 An interactive, viewport-sized portfolio built with React, Vite, React Three Fiber, Drei, Motion and GSAP. All nine sections and all six project case studies can be linked directly.
 
 ## Run locally
